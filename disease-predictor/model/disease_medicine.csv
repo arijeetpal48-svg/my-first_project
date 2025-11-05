@@ -1,0 +1,9 @@
+disease,medicine,advice
+Influenza,"Paracetamol, rest, fluids","Rest, hydrate, paracetamol for fever. See doctor if breathing difficulty."
+Common Cold,"Decongestant, throat lozenges","Rest, fluids, steam inhalation."
+COVID-19,"Symptomatic care (paracetamol), isolate, seek testing","Isolate, get tested, monitor oxygen levels."
+Migraine,Ibuprofen or prescription triptans,"Rest in a dark, quiet room; seek doctor if severe."
+Food Poisoning,"Oral rehydration, antiemetics as prescribed",Hydrate with ORS; seek care if bloody diarrhea or high fever.
+Gastroenteritis,"ORS, probiotics",Hydration and rest; see doctor if severe.
+Pneumonia,Antibiotics (if bacterial) — doctor prescription required,Seek immediate medical attention.
+Allergic Rhinitis,Antihistamines,Avoid triggers; consider antihistamines.

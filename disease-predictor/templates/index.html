@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AI Disease Predictor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <video autoplay muted loop id="bg-video">
+  <source src="{{ url_for('static', filename='heart.mp4') }}" type="video/mp4">
+  Your browser does not support the video tag.
+  </video>
+
+  <div class="container">
+    <h1>🧠 AI Disease Predictor (Demo)</h1>
+    <p class="note">Enter symptoms (comma/space separated). Example: "fever cough fatigue"</p>
+
+    <form id="predictForm">
+      <label>Symptoms</label><br>
+      <textarea name="symptoms"  placeholder="e.g. fever, cough, headache" required></textarea><br>
+
+      <label>Age</label><br>
+      <input type="number" name="age" min="0" placeholder="e.g. 35" required><br>
+
+      <label>Weight (kg)</label><br>
+      <input type="number" name="weight" min="0" placeholder="e.g. 70" required><br>
+
+      <label>Gender</label><br>
+      <select name="gender" required>
+        <option value="">Select</option>
+        <option value="male">Male</option>
+        <option value="female">Female</option>
+      </select><br>
+
+      <button type="submit">Predict</button>
+    </form>
+
+    <div class="result" id="result" style="display:none;">
+      <h3>Prediction</h3>
+      <div id="predictionText"></div>
+
+      <h4>Advice</h4>
+      <div id="adviceText"></div>
+    </div>
+
+    <p class="disclaimer">
+      <strong>Disclaimer:</strong> This application is a demo and not a medical device. Always consult a healthcare professional.
+    </p>
+  </div>
+
+  <script>
+    document.getElementById("predictForm").addEventListener("submit", async function(e) {
+      e.preventDefault();
+      const form = new FormData(this);
+      const res = await fetch("/predict", { method: "POST", body: form });
+      const data = await res.json();
+      if (res.ok) {
+        document.getElementById("predictionText").innerText = data.prediction;
+        document.getElementById("adviceText").innerText = data.advice;
+        document.getElementById("result").style.display = "block";
+      } else {
+        alert(data.error || "An error occurred");
+      }
+    });
+  </script>
+</body>
+</html>
